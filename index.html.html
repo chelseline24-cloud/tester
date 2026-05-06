@@ -1,0 +1,145 @@
+<html>
+    <head>
+        <style>
+            body{
+                margin: 0;
+                font-family: Arial, Helvetica, sans-serif;
+                background: #f4f6f9;
+            }
+
+            /* HEADER */
+            header {
+                background: #f6c8c8;
+                color: white;
+                text-align: center;
+                padding: 20px;
+            }
+
+            /* CONTAINER */
+            .product-container {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+                gap: 20px;
+                padding: 40px;
+            }
+
+            /* CARD */
+            .card {
+                background: white;
+                border-radius: 15px;
+                padding: 15px;
+                text-align: center;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+                transform: translateY(50px);
+                opacity: 0;
+                animation: fadeUp 0.8s forwards;
+            }
+
+            /* STAGGER EFFECT */
+            .card:nth-child(1) { animation-delay: 0.2s; }
+            .card:nth-child(2) { animation-delay: 0.4s; }
+            .card:nth-child(3) { animation-delay: 0.6s; }
+            .card:nth-child(4) { animation-delay: 0.8s; }
+
+            /* IMAGE */
+            .image {
+                height: 180px;
+                border-radius: 10px;
+                margin-bottom: 15px;
+                background: #f3b9b9;
+            }
+
+            /* SHIMMER EFFECT */
+            .shimmer {
+                position: relative;
+                overflow: hidden;
+            }
+
+            .shimmer::before {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(
+                    90deg, transparent,rgb(244, 212, 217), transparent
+                );
+                animation: shimmer 1.5s infinite;
+            }
+
+            /* BUTTON */
+            button {
+                background: #fad0d0; 
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px ;
+            cursor: pointer;
+            transition: 0.3s;
+            }
+
+            button:hover {
+                background: #f3b9b9;
+                transform: scale(1.1);
+            }
+
+            .card:hover {
+                transform: perspective(1000px) rotateY(8deg) scale(1.05);
+                transition: 0.4s;
+            }
+
+            /* ANIMATIONS */
+            @keyframes fadeUp {
+                to{
+                    transform: translateY(0);
+                    opacity: 1;
+                }
+            }
+
+            @keyframes shimmer {
+                100%{
+                    left: 100%;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <h1>
+                MyShop
+        </h1>
+    </header>
+
+    <section class="product-container">
+
+        <div class="card">
+            <div class="image shimmer"></div>
+            <h3>Sepatu Sneakers</h3>
+            <p class="price">Rp. 199.000</p>
+            <button>Beli Sekarang</button>
+        </div>
+
+        <div class="card">
+            <div class="image shimmer"></div>
+            <h3>Jam tangan </h3>
+            <p class="price">299.000</p>
+            <button>Beli Sekarang</button>
+        </div>
+
+        <div class="card">
+            <div class="image shimmer"></div>
+            <h3>headphone</h3>
+            <p class="price">149.000</p>
+            <button>Beli Sekarang</button>
+        </div>
+
+        <div class="card">
+            <div class="image shimmer"></div>
+            <h3>backpack</h3>
+            <p class="price">249.000</p>
+            <button>Beli Sekarang</button>
+        </div>
+    </section>
+    </body>
+</html>
